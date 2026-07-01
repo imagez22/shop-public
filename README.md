@@ -141,6 +141,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Found a bug, have an idea, or want to build on this? Open an issue or a pull request — contributions and forks are welcome.
 
+## Credits
+
+This project started from [basir/amazon-clone](https://github.com/basir/amazon-clone), an open-source Amazon clone boilerplate. Big thanks to [basir](https://github.com/basir) for the original template — DWENS was built and customized on top of it into its own product with a distinct brand, Paystack payments, and a live deployment.
+
 ## Support
 
 If this project is useful to you, consider starring the repo, following along, or leaving a comment on what you'd like to see next. You can also connect with me on [LinkedIn](https://www.linkedin.com/in/akli-joshua-eric-yao-306b85364/).
