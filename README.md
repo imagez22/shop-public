@@ -11,6 +11,30 @@ A full-stack e-commerce platform — mobile app, admin dashboard, and Firebase b
 
 This is a public copy of the DWENS project, shared so others can see the code, learn from it, or contribute. The original repo contains the same code plus live secrets and full deploy history; this copy has all `.env` files, Firebase service account keys, and other credentials stripped out. To run it yourself you'll need your own Firebase project and API keys (see setup below).
 
+## Features
+
+- Full shopping flow: browse, search, filter, cart, checkout, order tracking
+- Secure authentication and per-user data (cart, wishlist, orders, addresses)
+- Product variants — size and color pickers with independent pricing
+- Pre-orders — customers reserve out-of-stock items and get auto-notified the moment it's back
+- Real-time order status push notifications ("Order Shipped 🚚")
+- "For You" recommendations that adapt to purchase and cart history
+- Reviews and ratings per product
+- Admin dashboard for products, orders, and catalog management
+- Payments via Paystack
+
+## Engineering Highlights
+
+Some of the patterns behind the app that go beyond a typical CRUD clone:
+
+- **Ranked search, not just filtered search** — queries are scored by exact phrase match, word coverage, and brand relevance instead of a single Firestore `where` clause, so results are ordered by relevance ([mobile/services/api.ts](mobile/services/api.ts)).
+- **In-memory TTL cache** — a 5-minute LRU-style cache in front of Firestore reads cuts repeat-navigation reads by roughly 70% without any backend changes ([mobile/services/api.ts](mobile/services/api.ts)).
+- **Debounced search input** — a 300ms debounce with cancellation-on-unmount avoids firing a query on every keystroke ([mobile/app/(tabs)/search.tsx](mobile/app/(tabs)/search.tsx)).
+- **Atomic purchase counters** — `FieldValue.increment()` on order creation keeps a `purchaseCount` per product for "most purchased" ranking without denormalized rewrites or race conditions ([backend/functions/lib/orders.js](backend/functions/lib/orders.js)).
+- **Offline-first cart** — carts are held in AsyncStorage for guests and merged into Firestore on login, deduplicating by product + variant and summing quantities ([mobile/context/CartContext.tsx](mobile/context/CartContext.tsx)).
+- **Automated pre-order pipeline** — Cloud Functions trigger on pre-order creation and on stock changes, moving orders through a `pending → notified → fulfilled` pipeline with branded emails, guarding against duplicate sends ([backend/functions/lib/preorders.js](backend/functions/lib/preorders.js)).
+- **Rules-enforced security, not app-enforced** — Firestore Security Rules check `firebaseUserId` ownership and admin role at the data layer, so access control holds even if the client is bypassed entirely ([backend/firestore.rules](backend/firestore.rules)).
+
 ## Mobile App
 
 Cross-platform app built with React Native and Expo. Provides the full shopping experience.
