@@ -1,0 +1,14 @@
+
+# dependencies
+node_modules/
+
+clone-final-29f3b-firebase-adminsdk-fbsvc-6edff5612c.json
+backend/.firebaserc
+
+# local env files
+.env*.local
+.env
+firebase-debug.log
+functions/.env*
+backend/shop-5048b-firebase-adminsdk-fbsvc-1ebd202267.json
+/home/camper-imagez/Downloads/judah/backend/.env

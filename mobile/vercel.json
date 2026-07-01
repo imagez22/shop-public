@@ -1,0 +1,10 @@
+{
+    "installCommand": "npm install --legacy-peer-deps",
+    "buildCommand": "npx expo export --platform web",
+    "outputDirectory": "dist",
+    "rewrites": [
+        { "source": "/product/:id", "destination": "/product/[id].html" },
+        { "source": "/(tabs)/product/:id", "destination": "/(tabs)/product/[id].html" },
+        { "source": "/orders/:id", "destination": "/orders/[id].html" }
+    ]
+}
